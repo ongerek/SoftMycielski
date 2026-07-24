@@ -71,14 +71,14 @@ run_all_verifications.m
 
 | package | verifies | principal claims |
 |---|---|---|
-| `verif_v1` | Abel/geometric-mixture identity to machine precision; the zero-temperature limit; order-1 and order-2 temperature sweeps | Proposition 1, Theorem 1 |
+| `verif_v1` | Abel/geometric-mixture identity to machine precision; the zero-temperature limit, including the exact constant identity $\|p_\beta-p_\infty\|_1=(S/Z)\,\|p_\infty-\sigma\|_1$ behind the measured prefactor; order-1 and order-2 temperature sweeps | Proposition 1, Theorem 1 |
 | `verif_v2` | the critical-annealing law $\beta^\star(n)\to H^-$; self-critical schedules; the Mycielski-78 streaming predictor; order-weight profiles either side of the boundary | Proposition 2, the annealing and profile tables |
 | `verif_v3` | oracle vs. self-critical excess across $n$; the context-restart trie (M78-R) against plain M78 and the exact predictor | the adaptivity table, the M78-R result |
 | `verif_v4` | cross-entropy scaling of $\beta^\star(n)$ at three source entropies; the head-weight atom | the scaling and atom tables |
-| `verif_v5` | the bridge representation: crossing statistic, endpoint pinning, pinned-atom moments, small-maximum law shape; adaptivity ratio at $n=32000$ | Lemma (crossing), Theorem (bridge) |
+| `verif_v5` | the bridge representation: crossing statistic ($|\log(tP_{L_t})|=O_{\Pr}(1)$), endpoint pinning, pinned-atom moments, the $\Theta(1/L)$ pinned small-maximum law against the free-walk $\Theta(1/\sqrt L)$; adaptivity ratio at $n=32000$ | Lemma (crossing), Theorem (bridge), Lemma (pinned small maximum) |
 | `verif_v6` | the untuned critical temperature $\beta=H$ against the oracle; the rotation identity; arcsine vs. uniform argmax laws | Theorem (fixed upper bound), Lemma (pinned small maximum) |
 | `verif_v7` | the second-order misallocation law, by exact conditional KL | Lemma (second-order misallocation) |
-| `verif_v8` | the conjectured constants by Monte Carlo in the idealised channel model at horizons unreachable by sequence simulation; Rao–Blackwellised real-system anchors at $n=10^5$ and $2.5\times10^5$ | the constants table, the Conjecture |
+| `verif_v8` | the redundancy *constants* by Monte Carlo in the idealised channel model at horizons unreachable by sequence simulation (the two-sided $\Theta(1/\sqrt{\log n})$ vs $\Theta(1/\log n)$ *rates* are proved in the paper; only their constants are conjectured); Rao–Blackwellised real-system anchors at $n=10^5$ and $2.5\times10^5$ | the constants table, the Conjecture |
 | `verif_v9` | hidden-Markov and piecewise-stationary testbeds with Bayes, fixed-share and sigmoid gating | the oracle inequality, the tracking proposition |
 | `verif_v10` | error probability (0–1 loss) against the Bayes floor; emits the three data figures in TikZ and PNG | the 0–1 loss columns, Figures (approach, separation, error probability) |
 | `verif_v11` | the worked example behind the explanatory figures: match lengths and soft distributions on `abracadabra`, the LZ78 parse and trie, the realised fluctuation path and its bridge | the explanatory figures |
@@ -137,4 +137,4 @@ See `CITATION.cff` (GitHub's citation widget reads this) or
 
 ## License
 
-MIT — see [LICENSE] 
+MIT — see [LICENSE]
