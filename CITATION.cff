@@ -17,7 +17,7 @@ authors:
     affiliation: "Eskişehir Technical University"
     email: ongerek@eskisehir.edu.tr
 license: MIT            
-repository-code: "https://github.com/ongerek/SoftMycielski"      # TODO
+repository-code: "https://github.com/ongerek/SoftMycielski"     
 keywords:
   - universal prediction
   - Mycielski predictor
@@ -33,6 +33,6 @@ preferred-citation:
     - family-names: Gerek
       given-names: "Ömer Nezih"
       affiliation: "Eskişehir Technical University"
-  journal: "Submitted to IEEE Transactions on Information Theory"   # TODO: confirm on acceptance
-  year: 2026                                           # TODO
-  # volume, issue, start, doi to be filled on acceptance
+  journal: "Submitted to IEEE Transactions on Information Theory"   
+  year: 2026                                           
+  # volume, issue, start, doi to be confirmed and filled on acceptance
