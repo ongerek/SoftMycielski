@@ -1,11 +1,11 @@
 function run_all_verifications(which)
 %RUN_ALL_VERIFICATIONS  Reproduce the numerical claims of the paper.
 %
-%   run_all_verifications        runs all eleven verification packages
+%   run_all_verifications        runs all twelve verification packages
 %   run_all_verifications(1:4)   runs a chosen subset
 %   run_all_verifications(7)     runs a single package
 %
-%   Every package is a directory verif_v1 ... verif_v11 containing a
+%   Every package is a directory verif_v1 ... verif_v12 containing a
 %   runme.m entry point; shared routines live in ./common and are put
 %   on the path automatically.  Results are printed to the console:
 %   the packages are verification scripts, not a build, so the output
@@ -28,7 +28,7 @@ function run_all_verifications(which)
   addpath(fullfile(root, 'common'));
 
   if nargin < 1 || isempty(which)
-    which = 1:11;
+    which = 1:12;
   end
 
   titles = { ...
@@ -42,7 +42,8 @@ function run_all_verifications(which)
     'Model constants by Monte Carlo, large-n anchors', ...
     'Hidden-Markov and piecewise-stationary hybrids', ...
     'Error probability (0-1 loss) and figure generation', ...
-    'Worked example behind the explanatory figures'};
+    'Worked example behind the explanatory figures', ...
+    'Exchangeability, small-maximum laws, marked Poisson counts'};
 
   fprintf('\n');
   fprintf('==============================================================\n');
