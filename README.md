@@ -14,7 +14,12 @@ single attention operation whose logits are linear in the match length,
 so it is simultaneously an idealised induction head and a
 finite-temperature relaxation of the Ehrenfeucht–Mycielski predictor.
 The inverse temperature $\beta$ turns out to have a critical value: the
-entropy rate $H$ of the source.
+entropy rate $H$ of the source. For Markov sources whose backward
+transition probabilities take the same set of values in every context,
+the paper also proves that a temperature set from the observed maximal
+match length has excess loss $\Theta(1/\log n)$, whereas every
+deterministic temperature schedule has excess loss of order at least
+$1/\sqrt{\log n}$. Both testbeds used here belong to this class.
 
 Everything in this repository is **verification code**: it recomputes
 the numbers that appear in the paper and prints them to the console.
@@ -36,7 +41,7 @@ Tested with GNU Octave 8.4 on Ubuntu 24.04.
 ## Quick start
 
 ```octave
->> run_all_verifications          % all eleven packages
+>> run_all_verifications          % all twelve packages
 >> run_all_verifications(1:4)     % a subset
 >> run_all_verifications(7)       % a single package
 ```
@@ -60,7 +65,7 @@ to two hours single-threaded. The packages are independent.
 
 ```
 common/                shared generators, match-length and predictor routines
-verif_v1 ... verif_v11 the eleven verification packages, each with runme.m
+verif_v1 ... verif_v12 the twelve verification packages, each with runme.m
 figures/tikz/          figure sources (TikZ/pgfplots, self-contained)
 figures/png/           Octave-rendered PNG versions of the data figures
 figures/checkfig.py    geometry checker for compiled figures
@@ -75,13 +80,14 @@ run_all_verifications.m
 | `verif_v2` | the critical-annealing law $\beta^\star(n)\to H^-$; self-critical schedules; the Mycielski-78 streaming predictor; order-weight profiles either side of the boundary | Proposition 2, the annealing and profile tables |
 | `verif_v3` | oracle vs. self-critical excess across $n$; the context-restart trie (M78-R) against plain M78 and the exact predictor | the adaptivity table, the M78-R result |
 | `verif_v4` | cross-entropy scaling of $\beta^\star(n)$ at three source entropies; the head-weight atom | the scaling and atom tables |
-| `verif_v5` | the bridge representation: crossing statistic ($|\log(tP_{L_t})|=O_{\Pr}(1)$), endpoint pinning, pinned-atom moments, the $\Theta(1/L)$ pinned small-maximum law against the free-walk $\Theta(1/\sqrt L)$; adaptivity ratio at $n=32000$ | Lemma (crossing), Theorem (bridge), Lemma (pinned small maximum) |
-| `verif_v6` | the untuned critical temperature $\beta=H$ against the oracle; the rotation identity; arcsine vs. uniform argmax laws | Theorem (fixed upper bound), Lemma (pinned small maximum) |
-| `verif_v7` | the second-order misallocation law, by exact conditional KL | Lemma (second-order misallocation) |
-| `verif_v8` | the redundancy *constants* by Monte Carlo in the idealised channel model at horizons unreachable by sequence simulation (the two-sided $\Theta(1/\sqrt{\log n})$ vs $\Theta(1/\log n)$ *rates* are proved in the paper; only their constants are conjectured); Rao–Blackwellised real-system anchors at $n=10^5$ and $2.5\times10^5$ | the constants table, the Conjecture |
+| `verif_v5` | the bridge representation: crossing statistic ($|\log(tP_{L_t})|=O_{\Pr}(1)$), endpoint pinning, pinned-atom moments, a first look at the shape of the small-maximum law; adaptivity ratio at $n=32000$ | Lemma (crossing), Theorem (bridge representation), the bridge diagnostics table |
+| `verif_v6` | the untuned critical temperature $\beta=H$ against the oracle; two supplementary diagnostics of the profile maximum that the paper does not report (a rotation identity and the end-window argmax probabilities) | Theorem (upper bound for untuned critical temperature) |
+| `verif_v7` | the quadratic law of the head bias: excess loss from mixing a wrong predictor with weight $w$ into the truth, by exact conditional KL | Lemma (loss decomposition), its $W_{\mathrm h}^2$ term |
+| `verif_v8` | the redundancy *constants* by Monte Carlo in the idealised channel model at horizons unreachable by sequence simulation (the two-sided $\Theta(1/\sqrt{\log n})$ vs $\Theta(1/\log n)$ *rates* are proved in the paper for a class of Markov sources that contains the testbed; only their constants are conjectured); Rao–Blackwellised real-system anchors at $n=10^5$ and $2.5\times10^5$ | the constants table, the Conjecture |
 | `verif_v9` | hidden-Markov and piecewise-stationary testbeds with Bayes, fixed-share and sigmoid gating | the oracle inequality, the tracking proposition |
 | `verif_v10` | error probability (0–1 loss) against the Bayes floor; emits the three data figures in TikZ and PNG | the 0–1 loss columns, Figures (approach, separation, error probability) |
 | `verif_v11` | the worked example behind the explanatory figures: match lengths and soft distributions on `abracadabra`, the LZ78 parse and trie, the realised fluctuation path and its bridge | the explanatory figures |
+| `verif_v12` | conditional exchangeability of the suffix increments given the match horizon; the small-maximum laws of the profile walk, in the walk model up to $\log t=640$ and on real sequences; the marked Poisson description of the top orders; examples for the match-length law and for empty exact-length bins | Lemma (crossing) (iii), Lemma (conditional exchangeability), Lemma (small maximum of the profile walk), the small-maximum table, the match-length law (2), Remark (two equivalent order decompositions) |
 
 Package-level detail is in each `verif_vN/README.md`.
 
